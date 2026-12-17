@@ -18,7 +18,8 @@
 
 .site-title {
   height: calc(var(--sl-nav-height) - 1px);
-  aspect-ratio: 624 / 130;
+  /* At 63px tall, the bottom edge spans 300px to match the sidebar. */
+  aspect-ratio: 648 / 130;
   max-width: 100%;
   overflow: clip;
 }
@@ -36,11 +37,11 @@
 }
 
 /* Fill the space above and below the lettering when the header is narrow.
-   The diagonal ends at x=595 of 624 in the banner. */
+   Match the 29-unit slant on the right edge of the banner. */
 @media (width < 30rem) {
   .site-title img {
     background: #191b20;
-    clip-path: polygon(0 0, 100% 0, 95.35% 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, calc(100% * 619 / 648) 100%, 0 100%);
   }
 }
 

@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="624" height="130" viewBox="0 0 624 130">
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="130" viewBox="-24 0 648 130">
   <title>OscGoesBrrr</title>
-  <path fill="#191b20" d="M0 0H624L595 130H0Z"/>
-  <path fill="#ff3039" d="M6 82 48 29 42 66 83 20 63 78 83 53 108 58 90 63 44 110 54 70 21 98 29 64Z"/>
+  <path fill="#191b20" d="M-24 0H624L595 130H-24Z"/>
+  <path transform="translate(-9 0)" fill="#ff3039" d="M6 82 48 29 42 66 83 20 63 78 83 53 108 58 90 63 44 110 54 70 21 98 29 64Z"/>
   <defs>
     <path id="s" d="M1 59 17 56Q18 63 26 63C31 63 33 61 33 59 33 51 2 57 2 35
       2 24 11 17 25 17 38 17 46 22 48 32L32 35Q31 29 24 29C20 29 18 31 18 33
       18 41 49 35 49 57 49 69 39 76 25 76Q4 76 1 59Z"/>
     <path id="r" d="M0 18H15V28Q20 16 34 17V34C22 33 16 39 16 51V75H0Z"/>
   </defs>
-  <g transform="translate(119 36) skewX(-10) scale(.82 .74)" fill="white" fill-rule="evenodd">
+  <g transform="translate(110 36) skewX(-10) scale(.82 .74)" fill="white" fill-rule="evenodd">
     <path d="M32 0C52 0 64 15 64 38S52 76 32 76 0 61 0 38 12 0 32 0Z
       M32 15C22 15 17 24 17 38S22 61 32 61 47 52 47 38 42 15 32 15Z"/>
     <use href="#s" x="66"/>
