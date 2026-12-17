@@ -1,0 +1,96 @@
+---
+import { readFile } from 'node:fs/promises';
+import { imageMetadata } from 'astro/assets/utils';
+import { Zoom } from 'starlight-image-zoom/components';
+
+// Click targets in the original screenshot's pixel coordinates.
+const targets = {
+  'intiface-mobile': [
+    [151, 1158, 166, 98],
+    [640, 593, 128, 88],
+    [640, 735, 128, 88],
+  ],
+  'intiface-desktop': [
+    [9, 369, 162, 122],
+    [1660, 633, 128, 88],
+    [1660, 753, 128, 88],
+  ],
+  link: [[1252, 208, 112, 61]],
+  socket: [[391, 390, 120, 51]],
+};
+
+interface Props {
+  name: keyof typeof targets;
+  alt: string;
+}
+
+const { name, alt } = Astro.props;
+const src = `/img/${name}.png`;
+const { width, height } = await imageMetadata(await readFile('static' + src));
+---
+
+<div class:list={['preview', name]}>
+  <Zoom label={alt}>
+    <svg viewBox={`0 0 ${width} ${height}`}>
+      <image href={src} width={width} height={height} aria-label={alt} />
+      {targets[name].map(([x, y, w, h]) => (
+        <rect
+          x={x}
+          y={y}
+          width={w}
+          height={h}
+          rx="10"
+          fill="none"
+          stroke="#ff971d"
+          stroke-width="4"
+        />
+      ))}
+    </svg>
+  </Zoom>
+</div>
+
+<style>
+  /* Clip only the inline preview. Zoom copies the full SVG into its dialog. */
+  .preview :global(starlight-image-zoom-zoomable) {
+    display: block;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    aspect-ratio: var(--crop, auto);
+  }
+
+  .preview svg {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+
+  .intiface-mobile {
+    max-width: 16.5rem;
+  }
+
+  .intiface-desktop {
+    max-width: 38rem;
+    --crop: 1800 / 886;
+  }
+
+  .link {
+    max-width: 34rem;
+    --crop: 1054 / 116;
+  }
+
+  .link svg {
+    width: calc(100% * 1404 / 1054);
+    transform: translate(calc(-100% * 340 / 1404), calc(-100% * 181 / 510));
+  }
+
+  .socket {
+    max-width: 30rem;
+    --crop: 730 / 153;
+  }
+
+  .socket svg {
+    width: calc(100% * 978 / 730);
+    transform: translateY(calc(-100% * 300 / 713));
+  }
+</style>

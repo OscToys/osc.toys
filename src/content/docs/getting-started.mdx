@@ -4,6 +4,8 @@ description: Connect a haptic device to VRChat with OscGoesBrrr and Intiface Cen
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
+import IntifaceTabs from '../../components/IntifaceTabs.astro';
+import SetupScreenshot from '../../components/SetupScreenshot.astro';
 
 OscGoesBrrr runs on the same PC as VRChat. It reads touches from your avatar over OSC and sends them to your device through Intiface Central. You can run Intiface on your phone or PC.
 
@@ -24,7 +26,7 @@ Your partner needs a compatible SPS part for plug and socket interactions. They 
 
 <LinkButton href="https://osc.toys/download" icon="download" iconPlacement="start">Download for Windows</LinkButton>
 
-Open the downloaded file. The dots next to **Intiface** and **VRChat** show the status of each connection. Click either row to see what’s missing.
+Open the downloaded file. If you see a warning or error beside **Intiface** or **VRChat**, click the row for details.
 
 <details>
 <summary>Linux and macOS</summary>
@@ -35,45 +37,71 @@ Linux builds are available on [GitHub Releases](https://github.com/OscToys/OscGo
 
 ## 3. Connect Intiface Central \{#3-run-intiface}
 
-Choose one of the two options below. We recommend a phone for Bluetooth devices, especially if your PC has a weak Bluetooth signal.
+<IntifaceTabs>
+<div slot="phone">
 
-### On your phone \{#option-a-intiface-on-your-phone}
+1. Install Intiface Central for [Android](https://play.google.com/store/apps/details?id=com.nonpolynomial.intiface_central) or [iOS](https://apps.apple.com/us/app/intiface-central/id6444728067). Connect your phone to the same network as your PC. Allow Bluetooth and local network access when prompted.
+2. Open **App Modes** in Intiface Central. If the server is running, tap the stop button at the top left.
+3. Scroll down and turn on **Show Advanced/Experimental Settings**. Then turn on **Broadcast Server Info via mDNS** just below it.
+4. Tap the play button at the top left to start the server. OscGoesBrrr will find your phone automatically.
 
-1. Install Intiface Central for [Android](https://play.google.com/store/apps/details?id=com.nonpolynomial.intiface_central) or [iOS](https://apps.apple.com/us/app/intiface-central/id6444728067). Connect your phone to the same local network as your PC.
-2. Allow Bluetooth and local network access when prompted. In **App Modes**, enable **Show Advanced/Experimental Settings** and turn on the **mDNS** broadcast option.
-3. Start the server in Intiface Central. Leave **Use mDNS** on in OscGoesBrrr so it can find your phone.
+<SetupScreenshot
+  name="intiface-mobile"
+  alt="Intiface Central on a phone with App Modes selected at the bottom and both the advanced settings and mDNS switches on"
+/>
 
-![OscGoesBrrr’s Intiface panel with Use mDNS on and a server address detected automatically](/img/intiface.png)
+</div>
+<div slot="pc">
 
-### On your PC \{#or-option-b-intiface-on-your-desktop}
+Install [Intiface Central for desktop](https://intiface.com/central/). If you use the default port (12345) on the same PC, just click the play button at the top left to start the server.
 
-Install [Intiface Central for desktop](https://intiface.com/central/) and start its server. In OscGoesBrrr, open **Intiface**, turn off **Use mDNS**, and set **Server Address** to `ws://localhost:12345` if you’re using the default port.
+If you changed the port, enable mDNS so OscGoesBrrr can find the server automatically.
 
-A yellow dot means OscGoesBrrr has connected to Intiface but hasn’t found a device yet. Green means a device is connected. [Still red?](/troubleshooting/#intiface)
+1. Stop the server if it’s running, then open **App Modes** in the left sidebar.
+2. Scroll down and turn on **Show Advanced/Experimental Settings**. Then turn on **Broadcast Server Info via mDNS** just below it.
+3. Click the play button at the top left to start the server.
+
+<SetupScreenshot
+  name="intiface-desktop"
+  alt="Intiface Central on PC with App Modes selected in the sidebar and both the advanced settings and mDNS switches on"
+/>
+
+</div>
+</IntifaceTabs>
+
+A warning triangle beside **Intiface** means OscGoesBrrr has found the server and is waiting for a device. The triangle disappears when you connect one. [Seeing a red error icon?](/troubleshooting/#intiface)
 
 ## 4. Configure VRChat \{#4-configure-vrchat}
 
 Enable [OSC](https://docs.vrchat.com/docs/osc-overview) in the Action Menu under **Options → OSC → Enabled**. In VRChat’s main settings, search for these options.
 
-- Turn **Pause Avatar Interactions** off.
-- Turn **Avatar Self Interact** on for the solo test below.
-- Under **Avatar Allowed to Interact**, choose who can interact with your avatar. Choose **Everyone** if you also want feedback from people outside your friends list.
-- Set **Logging** to **Full** so OscGoesBrrr can check your settings.
+- **Pause Avatar Interactions** → **Off**
+- **Avatar Self Interact** → **On**
+- **Avatar Allowed to Interact** → **Everyone**
+- **Logging** → **Full**
 
 ## 5. Link your device \{#5-link-your-devices}
 
 Turn on your device and start scanning in Intiface Central. When it appears on the OscGoesBrrr home screen, click **Link** next to its name.
 
-![The Link button on the right of a connected device in OscGoesBrrr](/img/link.png)
+<SetupScreenshot
+  name="link"
+  alt="The Link button on the right of a connected device in OscGoesBrrr"
+/>
 
 This creates three links for SPS plugs, sockets, and touch zones. By default, they respond to **Other Players**.
 
 ## 6. Test it on your own \{#6-youre-done}
 
+If you don’t have anyone to test with, follow these steps.
+
 1. Wear the [test avatar](https://vrchat.com/home/avatar/avtr_892aa406-f2dd-4eab-a779-8e1222ea9d9f) and expand your linked device in OscGoesBrrr.
-2. Open **SPS Sockets**. Under **Plugs**, select **My Own** and leave **Proximity** selected.
+2. Open **SPS Sockets**. Under **Plugs**, select **My Own** and leave **Proximity** selected. **My Own** is off by default because it’s easy to trigger your own SPS by accident.
 3. Bring the plug on one hand into the socket on the other. Watch the percentage next to **SPS Sockets**. It should rise as the plug goes deeper.
 
-![SPS Sockets with Proximity and My Own selected in the Plugs row](/img/socket.png)
+<SetupScreenshot
+  name="socket"
+  alt="SPS Sockets with Proximity and My Own selected in the Plugs row"
+/>
 
 If the level stays at zero, [check the avatar and link settings](/troubleshooting/#zero). Once it works, you can [adjust the strength or give each device its own zone](/guides/).

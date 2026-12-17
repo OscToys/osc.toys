@@ -1,0 +1,67 @@
+---
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+const ja = Astro.locals.starlightRoute.lang === 'ja';
+---
+
+<div class="intiface-setup">
+  <p id="intiface-location">
+    <strong>{ja ? 'Intiface Central はどの端末で使いますか？' : 'Where will you run Intiface Central?'}</strong>
+  </p>
+  <Tabs>
+    <TabItem label={ja ? 'スマートフォン（推奨）' : 'Phone (recommended)'}>
+      <div id="option-a-intiface-on-your-phone"><slot name="phone" /></div>
+    </TabItem>
+    <TabItem label="PC">
+      <div id="or-option-b-intiface-on-your-desktop"><slot name="pc" /></div>
+    </TabItem>
+  </Tabs>
+</div>
+
+<style>
+  .intiface-setup :global(starlight-tabs) {
+    margin-top: 0.5rem;
+  }
+
+  .intiface-setup :global([role="tablist"]) {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.25rem;
+    border: none;
+    border-radius: 0.65rem;
+    background: var(--sl-color-gray-6);
+  }
+
+  .intiface-setup :global([role="tab"]) {
+    justify-content: center;
+    min-width: 4rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.45rem;
+    box-shadow: none;
+    font-weight: 600;
+    color: var(--sl-color-gray-2);
+  }
+
+  .intiface-setup :global([role="tab"][aria-selected="true"]) {
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
+  }
+</style>
+
+<script>
+  document.querySelector('.intiface-setup [role="tablist"]')?.setAttribute('aria-labelledby', 'intiface-location');
+
+  // Old links to the setup headings should reveal the corresponding tab.
+  function revealSetup() {
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target?.closest('[role="tabpanel"]');
+    const tabId = panel?.getAttribute('aria-labelledby');
+    if (!tabId) return;
+    const tab = document.getElementById(tabId);
+    tab?.click();
+    tab?.scrollIntoView({ block: 'center' });
+  }
+
+  customElements.whenDefined('starlight-tabs').then(revealSetup);
+  window.addEventListener('hashchange', revealSetup);
+</script>

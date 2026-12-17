@@ -4,7 +4,7 @@ description: Intiface の検出、デバイスの接続、VRChat の OSC エラ�
 next: false
 ---
 
-**Home** で丸印が赤や黄色の **Intiface** または **VRChat** をクリックすると、詳しいメッセージが表示されます。両方とも緑なら、[リンクの横のパーセント表示](#zero) を確認します。
+**Home** で **Intiface** または **VRChat** の横に警告やエラーのアイコンが表示されたら、その行をクリックして詳細を確認します。どちらにもアイコンがなければ、[リンクの横のパーセント表示](#zero) を確認します。
 
 ## Intiface が赤のまま {#intiface}
 

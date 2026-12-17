@@ -4,7 +4,7 @@ description: Fix Intiface discovery, missing devices, VRChat OSC errors, missing
 next: false
 ---
 
-On **Home**, click **Intiface** or **VRChat** to read the message beside a red or yellow indicator. If both are green, [check the percentage beside the link](#zero).
+On **Home**, click **Intiface** or **VRChat** if the row shows a warning or error. If neither row shows an icon, [check the percentage beside the link](#zero).
 
 ## Intiface stays red {#intiface}
 

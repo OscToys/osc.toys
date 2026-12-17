@@ -4,6 +4,8 @@ description: OscGoesBrrr と Intiface Central で触覚デバイスを VRChat �
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
+import IntifaceTabs from '../../../components/IntifaceTabs.astro';
+import SetupScreenshot from '../../../components/SetupScreenshot.astro';
 
 OscGoesBrrr は VRChat と同じ PC で動かします。アバターに触れたときの情報を OSC で受け取り、Intiface Central を通じてデバイスに送ります。Intiface Central はスマートフォンでも PC でも使えます。
 
@@ -24,7 +26,7 @@ Unity で [SPS を追加](https://vrcfury.com/ja/sps/) するか、[従来の DP
 
 <LinkButton href="https://osc.toys/download" icon="download" iconPlacement="start">Windows 版をダウンロード</LinkButton>
 
-ダウンロードしたファイルを開きます。**Intiface** と **VRChat** の横にある丸印は、それぞれの接続状態を示します。行をクリックすると詳しい状況がわかります。
+ダウンロードしたファイルを開きます。**Intiface** または **VRChat** の横に警告やエラーのアイコンが表示されたら、その行をクリックして詳細を確認します。
 
 <details>
 <summary>Linux と macOS について</summary>
@@ -35,45 +37,71 @@ Linux 版は [GitHub Releases](https://github.com/OscToys/OscGoesBrrr/releases) 
 
 ## 3. Intiface Central を接続する \{#3-run-intiface}
 
-スマートフォンか PC のどちらかを選びます。Bluetooth デバイスを使う場合、特に PC の電波が弱いときはスマートフォンがおすすめです。
+<IntifaceTabs>
+<div slot="phone">
 
-### スマートフォンで使う場合 \{#option-a-intiface-on-your-phone}
+1. [Android 版](https://play.google.com/store/apps/details?id=com.nonpolynomial.intiface_central) または [iOS 版](https://apps.apple.com/jp/app/intiface-central/id6444728067) の Intiface Central をインストールし、スマートフォンを PC と同じネットワークに接続します。Bluetooth とローカルネットワークへのアクセスを求められたら許可します。
+2. Intiface Central で **App Modes** を開きます。サーバーが起動中なら、左上の停止ボタンをタップします。
+3. 下にスクロールし、**Show Advanced/Experimental Settings** をオンにします。その下に表示される **Broadcast Server Info via mDNS** をオンにします。
+4. 左上の再生ボタンをタップしてサーバーを起動します。OscGoesBrrr がスマートフォンを自動で検出します。
 
-1. [Android 版](https://play.google.com/store/apps/details?id=com.nonpolynomial.intiface_central) または [iOS 版](https://apps.apple.com/jp/app/intiface-central/id6444728067) の Intiface Central をインストールし、スマートフォンを PC と同じネットワークに接続します。
-2. 許可を求められたら Bluetooth とローカルネットワークへのアクセスを許可します。**App Modes** で **Show Advanced/Experimental Settings** をオンにし、**mDNS** でサーバー情報を配信する設定を有効にします。
-3. Intiface Central でサーバーを起動します。OscGoesBrrr がスマートフォンを自動検出できるように、**Use mDNS** はオンのままにします。
+<SetupScreenshot
+  name="intiface-mobile"
+  alt="スマートフォン版 Intiface Central の画面下部で App Modes を選び、詳細設定の表示と mDNS 配信をオンにした状態"
+/>
 
-![OscGoesBrrr で Use mDNS がオンになり、サーバーのアドレスが自動検出された状態](/img/intiface.png)
+</div>
+<div slot="pc">
 
-### PC で使う場合 \{#or-option-b-intiface-on-your-desktop}
+[PC 版 Intiface Central](https://intiface.com/central/) をインストールします。同じ PC で既定のポート（12345）を使う場合は、左上の再生ボタンでサーバーを起動するだけで接続できます。
 
-[PC 版 Intiface Central](https://intiface.com/central/) をインストールし、サーバーを起動します。OscGoesBrrr の **Intiface** を開き、**Use mDNS** をオフにします。ポートを変更していない場合は **Server Address** に `ws://localhost:12345` を入力します。
+ポートを変更した場合は、次の手順で mDNS 配信を有効にすると、OscGoesBrrr が接続先を自動で検出します。
 
-丸印が黄色なら Intiface に接続済みで、デバイスの接続待ちです。緑ならデバイスも接続済みです。[赤のままの場合はこちら](/ja/troubleshooting/#intiface)。
+1. サーバーが起動中なら停止し、左側の **App Modes** を開きます。
+2. 下にスクロールし、**Show Advanced/Experimental Settings** をオンにします。その下に表示される **Broadcast Server Info via mDNS** をオンにします。
+3. 左上の再生ボタンをクリックしてサーバーを起動します。
+
+<SetupScreenshot
+  name="intiface-desktop"
+  alt="PC 版 Intiface Central の左側で App Modes を選び、詳細設定の表示と mDNS 配信をオンにした状態"
+/>
+
+</div>
+</IntifaceTabs>
+
+**Intiface** の横に三角の警告アイコンが表示されていれば、サーバーに接続済みで、デバイスの接続待ちです。デバイスが接続されるとアイコンは消えます。[赤いエラーアイコンが表示される場合はこちら](/ja/troubleshooting/#intiface)。
 
 ## 4. VRChat を設定する \{#4-configure-vrchat}
 
 アクションメニューの **Options → OSC → Enabled** で [OSC](https://docs.vrchat.com/docs/osc-overview) を有効にします。VRChat の設定画面で、次の項目を検索してください。
 
-- **Pause Avatar Interactions**（アバターのインタラクションの一時停止）をオフにします。
-- 一人でテストするには **Avatar Self Interact** をオンにします。
-- **Avatar Allowed to Interact** で、自分のアバターに触れられる相手を選びます。フレンド以外にも反応させたい場合は **Everyone** を選びます。
-- OscGoesBrrr が設定を確認できるように、**Logging** を **Full** にします。
+- **Pause Avatar Interactions** → **オフ**
+- **Avatar Self Interact** → **オン**
+- **Avatar Allowed to Interact** → **Everyone（全員）**
+- **Logging** → **Full**
 
 ## 5. デバイスをリンクする \{#5-link-your-devices}
 
 デバイスの電源を入れ、Intiface Central でスキャンを開始します。OscGoesBrrr のホーム画面にデバイスが表示されたら、名前の右にある **Link** をクリックします。
 
-![接続したデバイスの右端にある Link ボタン](/img/link.png)
+<SetupScreenshot
+  name="link"
+  alt="接続したデバイスの右端にある Link ボタン"
+/>
 
 SPS プラグ、ソケット、タッチゾーンのリンクが 1 つずつ作成されます。初期設定では **Other Players**（他のプレイヤー）にだけ反応します。
 
 ## 6. 一人で動作を確認する \{#6-youre-done}
 
+一緒にテストする相手がいない場合は、次の手順で確認できます。
+
 1. [テストアバター](https://vrchat.com/home/avatar/avtr_892aa406-f2dd-4eab-a779-8e1222ea9d9f) に着替え、OscGoesBrrr でリンクしたデバイスの設定を開きます。
-2. **SPS Sockets** を開き、**Plugs** の行で **Proximity** を選択したまま **My Own** をオンにします。
+2. **SPS Sockets** を開き、**Plugs** の行で **Proximity** を選択したまま **My Own** をオンにします。自分の動きで意図せず自分の SPS が反応しやすいため、**My Own** は初期設定ではオフになっています。
 3. 片手のプラグをもう片方の手のソケットに入れます。深く入れるほど **SPS Sockets** の横のパーセント表示が上がれば正常です。
 
-![SPS Sockets の Plugs で Proximity と My Own を選択した状態](/img/socket.png)
+<SetupScreenshot
+  name="socket"
+  alt="SPS Sockets の Plugs で Proximity と My Own を選択した状態"
+/>
 
 表示が 0 のままなら、[アバターとリンクの設定](/ja/troubleshooting/#zero) を確認してください。動作を確認できたら、[強さを調整したり、デバイスごとにゾーンを割り当てたり](/ja/guides/) できます。
