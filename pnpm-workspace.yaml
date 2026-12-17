@@ -1,4 +1,7 @@
 shellEmulator: true
+storeDir: .pnpm-store
+cacheDir: .pnpm-store/cache
+packageImportMethod: copy
 minimumReleaseAge: 10080
 blockExoticSubdeps: true
 allowBuilds:
