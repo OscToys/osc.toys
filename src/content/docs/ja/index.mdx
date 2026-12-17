@@ -1,0 +1,31 @@
+---
+title: ホーム
+description: OscGoesBrrr と Intiface Central、SPS を使って VRChat と触覚デバイスを連携させる方法。Windows 版のダウンロードと初期設定はこちら。
+template: splash
+next: false
+hero:
+  title: VRChat で<span>触れた感覚を。</span>
+  tagline: OscGoesBrrr は、アバターに触れられた感覚を Lovense などの Intiface 対応デバイスに伝えます。
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+
+<div id="features">
+  <LinkCard
+    title="反応する場所を選ぶ"
+    description="しっぽや耳など、アバターの SPS タッチゾーンごとにデバイスを割り当てられます。"
+    href="/ja/guides/#one-zone"
+  />
+  <LinkCard
+    title="動きと深さの違い"
+    description="動く速さや SPS プラグが入った深さに応じて、振動の強さを変えられます。"
+    href="/ja/settings/#control-what-can-trigger-a-link"
+  />
+  <LinkCard
+    title="反応しないときは"
+    description="VRChat との接続やデバイスの動作を確認し、ゾーンが表示されない原因を調べます。"
+    href="/ja/troubleshooting/"
+  />
+</div>
+
+[設定一覧](/ja/settings/) · [Windows 以外の環境](/ja/getting-started/#2-run-oscgoesbrrr) · [Discord で相談](https://osc.toys/discord)

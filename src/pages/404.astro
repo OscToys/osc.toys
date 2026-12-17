@@ -1,0 +1,17 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+// GitHub Pages serves the same 404.html for both languages.
+const frontmatter = {
+  title: '404',
+  template: 'splash',
+  pagefind: false,
+  prev: false,
+  next: false,
+} as const;
+---
+
+<StarlightPage {frontmatter}>
+  <p>Page not found. <a href="/">Home</a> · <a href="/getting-started/">Setup guide</a> · <a href="/troubleshooting/">Troubleshooting</a></p>
+  <p lang="ja">ページが見つかりません。<a href="/ja/">ホーム</a> · <a href="/ja/getting-started/">初期設定</a> · <a href="/ja/troubleshooting/">トラブルシューティング</a></p>
+</StarlightPage>

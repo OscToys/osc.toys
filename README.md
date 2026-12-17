@@ -1,17 +1,28 @@
-# Website
+# osc.toys
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+The OscGoesBrrr website uses Astro and Starlight. English pages live in
+`src/content/docs/` and Japanese pages in `src/content/docs/ja/`.
+GitHub Pages serves one shared bilingual `404.html`.
 
-### Installation
+## Development
 
-```
-$ pnpm install --frozen-lockfile
-```
+Install pnpm and run `pnpm install --frozen-lockfile`, then `pnpm start`.
+Both languages run on the same server. The language picker saves your choice
+in the browser. Clear the site's `locale` entry in local storage to test
+automatic language selection again.
 
-### Local Development
+- Update both languages together. Keep URLs and heading IDs stable so links
+  from the app, support conversations, and the language picker still work.
+- Use `## Heading {#section-id}` in Markdown. Escape the opening brace in
+  MDX, as in `## Heading \{#section-id}`.
+- Use real screenshots in `static/img/` with translated alt text.
+- Keep the direct Windows download and Discord links at
+  `https://osc.toys/download` and `https://osc.toys/discord`. Both redirects
+  are managed outside this repository.
 
-```
-$ pnpm start
-```
+## Production checks
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+Run `pnpm build` and `python scripts/check-docs.py` from the repository root.
+Use `pnpm preview` to test Pagefind search against the built site.
+Pull requests run the same build and checks. Pushes to main publish `dist/`
+to GitHub Pages.

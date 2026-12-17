@@ -1,0 +1,92 @@
+---
+import { LinkButton } from '@astrojs/starlight/components';
+import { Zoom } from 'starlight-image-zoom/components';
+
+const { entry, lang, siteTitleHref } = Astro.locals.starlightRoute;
+const ja = lang === 'ja';
+const alt = ja
+  ? 'OscGoesBrrr のホーム画面。SPS Sockets の入力でデバイスの出力が 42% になっている例'
+  : 'OscGoesBrrr with Intiface and VRChat connected and an SPS socket driving a device at 42%';
+---
+
+<section>
+  <div>
+    <h1 id="_top" data-page-title set:html={entry.data.hero?.title} />
+    <p>{entry.data.hero?.tagline}</p>
+    <div class="actions">
+      <LinkButton href="https://osc.toys/download" icon="download" iconPlacement="start">
+        {ja ? 'Windows 版をダウンロード' : 'Download for Windows'}
+      </LinkButton>
+      <LinkButton href={siteTitleHref + 'getting-started/'} variant="secondary" icon="right-arrow">
+        {ja ? '初期設定' : 'Setup guide'}
+      </LinkButton>
+    </div>
+  </div>
+  <Zoom label={alt}>
+    <img src="/img/home.png" width="1404" height="723" fetchpriority="high" alt={alt} />
+  </Zoom>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: clamp(2rem, 4vw, 4rem);
+    padding-block: clamp(1rem, 4vw, 3.75rem) clamp(.25rem, 2vw, 1.5rem);
+  }
+  h1 {
+    color: var(--sl-color-white);
+    font-size: clamp(3.4rem, 5.6vw, 5rem);
+    letter-spacing: -.05em;
+    line-height: 1.04;
+  }
+  h1:lang(ja) {
+    font-size: clamp(2.4rem, 4.2vw, 3.7rem);
+    line-height: 1.25;
+  }
+  p:lang(ja) { text-wrap: balance; }
+  h1 :global(span) {
+    display: block;
+    color: var(--brand);
+  }
+  p {
+    margin-block: 1.4rem 1.9rem;
+    max-width: 39ch;
+    font-size: clamp(1.1rem, 1.5vw, 1.24rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+  }
+  .actions :global(a) {
+    font-size: 1rem;
+    justify-content: center;
+    padding: .85rem 1.1rem;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: .9rem;
+    box-shadow: 0 22px 48px -20px #0008, 0 0 0 1px #8884;
+  }
+  @media (width < 64rem) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+    }
+    p { margin-inline: auto; text-wrap: balance; }
+    .actions { justify-content: center; }
+    section :global(starlight-image-zoom-zoomable) { max-width: 36rem; }
+  }
+  @media (width < 32rem) {
+    h1 { font-size: 12vw; }
+    h1:lang(ja) { font-size: 9vw; }
+    p { font-size: 1rem; margin-block: 1rem 1.5rem; }
+    .actions :global(a) { width: min(100%, 17rem); }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import Pagination from '@astrojs/starlight/components/Pagination.astro';
+
+const { lang, pagination } = Astro.locals.starlightRoute;
+---
+
+{(pagination.prev || pagination.next) && <Pagination />}
+<footer data-pagefind-ignore>
+  {lang === 'ja' ? 'Senky より愛を込めて ' : 'Made with '}
+  <Icon name="heart" class="heart" size="1.2em" label={lang === 'ja' ? 'ハート' : 'love'} />
+  {lang !== 'ja' && ' by Senky'}
+</footer>
+
+<style>
+  footer {
+    text-align: center;
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: var(--sl-text-base);
+    color: var(--sl-color-gray-2);
+  }
+  .heart {
+    color: #60a5fa;
+    vertical-align: -0.22em;
+  }
+  :global([data-theme='light']) .heart {
+    color: #2563eb;
+  }
+</style>

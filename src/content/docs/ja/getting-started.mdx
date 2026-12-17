@@ -1,0 +1,79 @@
+---
+title: 初期設定
+description: OscGoesBrrr と Intiface Central で触覚デバイスを VRChat に接続し、公開テストアバターで動作を確認する方法。
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+OscGoesBrrr は VRChat と同じ PC で動かします。アバターに触れたときの情報を OSC で受け取り、Intiface Central を通じてデバイスに送ります。Intiface Central はスマートフォンでも PC でも使えます。
+
+## 1. アバターを確認する \{#1-setup-your-vrchat-avatar}
+
+SPS 対応アバターをお持ちなら、VRChat でそのアバターに着替え、使いたいパーツを表情メニューでオンにしてください。[公開テストアバター](https://vrchat.com/home/avatar/avtr_892aa406-f2dd-4eab-a779-8e1222ea9d9f) でも試せます。片手に SPS プラグ、もう片方の手にソケットが付いているので、一人で動作を確認できます。
+
+<details>
+<summary>アバターが SPS に対応していない場合</summary>
+
+Unity で [SPS を追加](https://vrcfury.com/ja/sps/) するか、[従来の DPS や TPS を SPS にアップグレード](https://vrcfury.com/ja/sps/upgrade/) できます。耳やしっぽを触られたときに反応させるには、[SPS タッチゾーン](https://vrcfury.com/ja/components/sps-touch-zone/) を追加します。
+
+プラグとソケットを組み合わせて使うには、相手のアバターにも対応する SPS パーツが必要です。手や足、頭でゾーンに触れるだけなら、相手は何もインストールする必要がありません。SPS 対応オブジェクトがあるワールドもあります。
+
+</details>
+
+## 2. OscGoesBrrr を起動する \{#2-run-oscgoesbrrr}
+
+<LinkButton href="https://osc.toys/download" icon="download" iconPlacement="start">Windows 版をダウンロード</LinkButton>
+
+ダウンロードしたファイルを開きます。**Intiface** と **VRChat** の横にある丸印は、それぞれの接続状態を示します。行をクリックすると詳しい状況がわかります。
+
+<details>
+<summary>Linux と macOS について</summary>
+
+Linux 版は [GitHub Releases](https://github.com/OscToys/OscGoesBrrr/releases) から入手できますが、サポート対象外です。macOS では動作未確認です。試す場合は [リポジトリ](https://github.com/OscToys/OscGoesBrrr) をクローンし、pnpm をインストールしてから `pnpm install`、`pnpm start` の順に実行してください。
+
+</details>
+
+## 3. Intiface Central を接続する \{#3-run-intiface}
+
+スマートフォンか PC のどちらかを選びます。Bluetooth デバイスを使う場合、特に PC の電波が弱いときはスマートフォンがおすすめです。
+
+### スマートフォンで使う場合 \{#option-a-intiface-on-your-phone}
+
+1. [Android 版](https://play.google.com/store/apps/details?id=com.nonpolynomial.intiface_central) または [iOS 版](https://apps.apple.com/jp/app/intiface-central/id6444728067) の Intiface Central をインストールし、スマートフォンを PC と同じネットワークに接続します。
+2. 許可を求められたら Bluetooth とローカルネットワークへのアクセスを許可します。**App Modes** で **Show Advanced/Experimental Settings** をオンにし、**mDNS** でサーバー情報を配信する設定を有効にします。
+3. Intiface Central でサーバーを起動します。OscGoesBrrr がスマートフォンを自動検出できるように、**Use mDNS** はオンのままにします。
+
+![OscGoesBrrr で Use mDNS がオンになり、サーバーのアドレスが自動検出された状態](/img/intiface.png)
+
+### PC で使う場合 \{#or-option-b-intiface-on-your-desktop}
+
+[PC 版 Intiface Central](https://intiface.com/central/) をインストールし、サーバーを起動します。OscGoesBrrr の **Intiface** を開き、**Use mDNS** をオフにします。ポートを変更していない場合は **Server Address** に `ws://localhost:12345` を入力します。
+
+丸印が黄色なら Intiface に接続済みで、デバイスの接続待ちです。緑ならデバイスも接続済みです。[赤のままの場合はこちら](/ja/troubleshooting/#intiface)。
+
+## 4. VRChat を設定する \{#4-configure-vrchat}
+
+アクションメニューの **Options → OSC → Enabled** で [OSC](https://docs.vrchat.com/docs/osc-overview) を有効にします。VRChat の設定画面で、次の項目を検索してください。
+
+- **Pause Avatar Interactions**（アバターのインタラクションの一時停止）をオフにします。
+- 一人でテストするには **Avatar Self Interact** をオンにします。
+- **Avatar Allowed to Interact** で、自分のアバターに触れられる相手を選びます。フレンド以外にも反応させたい場合は **Everyone** を選びます。
+- OscGoesBrrr が設定を確認できるように、**Logging** を **Full** にします。
+
+## 5. デバイスをリンクする \{#5-link-your-devices}
+
+デバイスの電源を入れ、Intiface Central でスキャンを開始します。OscGoesBrrr のホーム画面にデバイスが表示されたら、名前の右にある **Link** をクリックします。
+
+![接続したデバイスの右端にある Link ボタン](/img/link.png)
+
+SPS プラグ、ソケット、タッチゾーンのリンクが 1 つずつ作成されます。初期設定では **Other Players**（他のプレイヤー）にだけ反応します。
+
+## 6. 一人で動作を確認する \{#6-youre-done}
+
+1. [テストアバター](https://vrchat.com/home/avatar/avtr_892aa406-f2dd-4eab-a779-8e1222ea9d9f) に着替え、OscGoesBrrr でリンクしたデバイスの設定を開きます。
+2. **SPS Sockets** を開き、**Plugs** の行で **Proximity** を選択したまま **My Own** をオンにします。
+3. 片手のプラグをもう片方の手のソケットに入れます。深く入れるほど **SPS Sockets** の横のパーセント表示が上がれば正常です。
+
+![SPS Sockets の Plugs で Proximity と My Own を選択した状態](/img/socket.png)
+
+表示が 0 のままなら、[アバターとリンクの設定](/ja/troubleshooting/#zero) を確認してください。動作を確認できたら、[強さを調整したり、デバイスごとにゾーンを割り当てたり](/ja/guides/) できます。

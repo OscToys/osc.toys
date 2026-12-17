@@ -1,0 +1,79 @@
+---
+title: Getting Started
+description: Connect a haptic device to VRChat with OscGoesBrrr and Intiface Central, then try it with a public SPS test avatar.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+OscGoesBrrr runs on the same PC as VRChat. It reads touches from your avatar over OSC and sends them to your device through Intiface Central. You can run Intiface on your phone or PC.
+
+## 1. Check your avatar \{#1-setup-your-vrchat-avatar}
+
+Already have an avatar with SPS? Wear it in VRChat and turn on the part you want to use in the Expressions menu. You can also try this [public test avatar](https://vrchat.com/home/avatar/avtr_892aa406-f2dd-4eab-a779-8e1222ea9d9f). It has an SPS plug in one hand and a socket in the other, so you can test it on your own.
+
+<details>
+<summary>My avatar doesn’t have SPS</summary>
+
+You can [add SPS in Unity](https://vrcfury.com/sps/) or [upgrade older DPS or TPS assets](https://vrcfury.com/sps/upgrade/). For feedback when someone touches your ears or tail, add an [SPS Touch Zone](https://vrcfury.com/components/sps-touch-zone/).
+
+Your partner needs a compatible SPS part for plug and socket interactions. They can touch a zone with their hands, feet, or head without installing anything. Some worlds also have SPS objects.
+
+</details>
+
+## 2. Run OscGoesBrrr \{#2-run-oscgoesbrrr}
+
+<LinkButton href="https://osc.toys/download" icon="download" iconPlacement="start">Download for Windows</LinkButton>
+
+Open the downloaded file. The dots next to **Intiface** and **VRChat** show the status of each connection. Click either row to see what’s missing.
+
+<details>
+<summary>Linux and macOS</summary>
+
+Linux builds are available on [GitHub Releases](https://github.com/OscToys/OscGoesBrrr/releases), but we can’t provide Linux support. macOS is untested. If you’d like to try it, clone the [source](https://github.com/OscToys/OscGoesBrrr), install pnpm, then run `pnpm install` and `pnpm start`.
+
+</details>
+
+## 3. Connect Intiface Central \{#3-run-intiface}
+
+Choose one of the two options below. We recommend a phone for Bluetooth devices, especially if your PC has a weak Bluetooth signal.
+
+### On your phone \{#option-a-intiface-on-your-phone}
+
+1. Install Intiface Central for [Android](https://play.google.com/store/apps/details?id=com.nonpolynomial.intiface_central) or [iOS](https://apps.apple.com/us/app/intiface-central/id6444728067). Connect your phone to the same local network as your PC.
+2. Allow Bluetooth and local network access when prompted. In **App Modes**, enable **Show Advanced/Experimental Settings** and turn on the **mDNS** broadcast option.
+3. Start the server in Intiface Central. Leave **Use mDNS** on in OscGoesBrrr so it can find your phone.
+
+![OscGoesBrrr’s Intiface panel with Use mDNS on and a server address detected automatically](/img/intiface.png)
+
+### On your PC \{#or-option-b-intiface-on-your-desktop}
+
+Install [Intiface Central for desktop](https://intiface.com/central/) and start its server. In OscGoesBrrr, open **Intiface**, turn off **Use mDNS**, and set **Server Address** to `ws://localhost:12345` if you’re using the default port.
+
+A yellow dot means OscGoesBrrr has connected to Intiface but hasn’t found a device yet. Green means a device is connected. [Still red?](/troubleshooting/#intiface)
+
+## 4. Configure VRChat \{#4-configure-vrchat}
+
+Enable [OSC](https://docs.vrchat.com/docs/osc-overview) in the Action Menu under **Options → OSC → Enabled**. In VRChat’s main settings, search for these options.
+
+- Turn **Pause Avatar Interactions** off.
+- Turn **Avatar Self Interact** on for the solo test below.
+- Under **Avatar Allowed to Interact**, choose who can interact with your avatar. Choose **Everyone** if you also want feedback from people outside your friends list.
+- Set **Logging** to **Full** so OscGoesBrrr can check your settings.
+
+## 5. Link your device \{#5-link-your-devices}
+
+Turn on your device and start scanning in Intiface Central. When it appears on the OscGoesBrrr home screen, click **Link** next to its name.
+
+![The Link button on the right of a connected device in OscGoesBrrr](/img/link.png)
+
+This creates three links for SPS plugs, sockets, and touch zones. By default, they respond to **Other Players**.
+
+## 6. Test it on your own \{#6-youre-done}
+
+1. Wear the [test avatar](https://vrchat.com/home/avatar/avtr_892aa406-f2dd-4eab-a779-8e1222ea9d9f) and expand your linked device in OscGoesBrrr.
+2. Open **SPS Sockets**. Under **Plugs**, select **My Own** and leave **Proximity** selected.
+3. Bring the plug on one hand into the socket on the other. Watch the percentage next to **SPS Sockets**. It should rise as the plug goes deeper.
+
+![SPS Sockets with Proximity and My Own selected in the Plugs row](/img/socket.png)
+
+If the level stays at zero, [check the avatar and link settings](/troubleshooting/#zero). Once it works, you can [adjust the strength or give each device its own zone](/guides/).

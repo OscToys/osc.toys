@@ -1,5 +1,6 @@
+shellEmulator: true
 minimumReleaseAge: 10080
 blockExoticSubdeps: true
 allowBuilds:
-  core-js: false
-  core-js-pure: false
+  esbuild: true
+  sharp: false

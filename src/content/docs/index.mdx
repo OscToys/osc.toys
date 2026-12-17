@@ -1,0 +1,31 @@
+---
+title: Home
+description: Connect VRChat to your haptic devices with OscGoesBrrr, Intiface Central, and SPS. Download the app for Windows and set up your first device.
+template: splash
+next: false
+hero:
+  title: Haptics for <span>VRChat.</span>
+  tagline: Feel when someone touches your avatar. OscGoesBrrr connects VRChat to Lovense and other Intiface-compatible devices.
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+
+<div id="features">
+  <LinkCard
+    title="Choose a touch zone"
+    description="Link a device to your avatar’s tail, ears, or any other SPS touch zone."
+    href="/guides/#one-zone"
+  />
+  <LinkCard
+    title="Movement or depth?"
+    description="Make your device respond to speed or follow the depth of an SPS plug."
+    href="/settings/#control-what-can-trigger-a-link"
+  />
+  <LinkCard
+    title="No feedback?"
+    description="Check the connection to VRChat, test your device, or find a missing zone."
+    href="/troubleshooting/"
+  />
+</div>
+
+[All settings](/settings/) · [Other platforms](/getting-started/#2-run-oscgoesbrrr) · [Get help on Discord](https://osc.toys/discord)
