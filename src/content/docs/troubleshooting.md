@@ -36,8 +36,8 @@ Try the [public test avatar](/getting-started/#1-setup-your-vrchat-avatar). If i
 
 ## My link stays at zero {#zero}
 
-- **Testing alone?** Turn on **Avatar Self Interact** in VRChat and **My Own** in the specific row you’re testing. [See the solo test](/getting-started/#6-youre-done).
-- **Only some people work?** Check **Pause Avatar Interactions** and who is allowed to interact. For older light-based setups, also check **Pixel Light Count** and whether your shield settings allow **Lights & Particles** for that player.
+- **Testing alone?** Turn on **Avatar/Item Self Interact** in VRChat and **My Own** in the specific row you’re testing. [See the solo test](/getting-started/#6-youre-done).
+- **Only some people work?** Check **Pause Avatar/Item Interactions** and **Users Allowed to Interact**. For older light-based setups, also check **Pixel Light Count** and whether your shield settings allow **Lights & Particles** for that player.
 - **Only one zone fails?** Check that the part is on in the Expressions menu, the link is enabled, and [the filter](/settings/#restrict-links-to-specific-sps-zones) matches its current ID. A plain SPS ring won’t detect hand touches.
 - **Stops when you hold still?** Change **Movement** to **Proximity**. A linear actuator needs depth input. It ignores hand touches.
 

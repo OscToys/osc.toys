@@ -3,7 +3,9 @@ import { readFile } from 'node:fs/promises';
 import { imageMetadata } from 'astro/assets/utils';
 import { Zoom } from 'starlight-image-zoom/components';
 
-// Click targets in the original screenshot's pixel coordinates.
+type Bounds = [x: number, y: number, width: number, height: number];
+
+// Click targets and preview crops use the original screenshot's pixel coordinates.
 const targets = {
   'intiface-mobile': [
     [151, 1158, 166, 98],
@@ -15,8 +17,24 @@ const targets = {
     [1660, 633, 128, 88],
     [1660, 753, 128, 88],
   ],
+  'vrchat-interactions': [
+    [1126, 455, 111, 59],
+    [820, 532, 417, 60],
+    [1126, 605, 111, 60],
+  ],
+  'vrchat-osc': [[1122, 556, 111, 60]],
+  'vrchat-logging': [[815, 492, 419, 60]],
   link: [[1252, 208, 112, 61]],
   socket: [[391, 390, 120, 51]],
+} satisfies Record<string, Bounds[]>;
+
+const crops: Partial<Record<keyof typeof targets, Bounds>> = {
+  'intiface-desktop': [0, 0, 1800, 886],
+  'vrchat-interactions': [327, 450, 922, 224],
+  'vrchat-osc': [323, 553, 922, 73],
+  'vrchat-logging': [325, 486, 922, 73],
+  link: [340, 181, 1054, 116],
+  socket: [0, 300, 730, 153],
 };
 
 interface Props {
@@ -27,9 +45,15 @@ interface Props {
 const { name, alt } = Astro.props;
 const src = `/img/${name}.png`;
 const { width, height } = await imageMetadata(await readFile('static' + src));
+const [left, top, cropWidth, cropHeight] = crops[name] ?? [0, 0, width, height];
+const style = {
+  '--crop': `${cropWidth} / ${cropHeight}`,
+  '--size': `${100 * width / cropWidth}%`,
+  '--offset': `translate(${-100 * left / width}%, ${-100 * top / height}%)`,
+};
 ---
 
-<div class:list={['preview', name]}>
+<div class:list={['preview', name]} style={style}>
   <Zoom label={alt}>
     <svg viewBox={`0 0 ${width} ${height}`}>
       <image href={src} width={width} height={height} aria-label={alt} />
@@ -55,12 +79,13 @@ const { width, height } = await imageMetadata(await readFile('static' + src));
     display: block;
     overflow: hidden;
     border-radius: 0.5rem;
-    aspect-ratio: var(--crop, auto);
+    aspect-ratio: var(--crop);
   }
 
   .preview svg {
     display: block;
-    width: 100%;
+    width: var(--size);
+    transform: var(--offset);
     max-width: none;
     height: auto;
   }
@@ -71,26 +96,16 @@ const { width, height } = await imageMetadata(await readFile('static' + src));
 
   .intiface-desktop {
     max-width: 38rem;
-    --crop: 1800 / 886;
   }
 
+  .vrchat-interactions,
+  .vrchat-osc,
+  .vrchat-logging,
   .link {
     max-width: 34rem;
-    --crop: 1054 / 116;
-  }
-
-  .link svg {
-    width: calc(100% * 1404 / 1054);
-    transform: translate(calc(-100% * 340 / 1404), calc(-100% * 181 / 510));
   }
 
   .socket {
     max-width: 30rem;
-    --crop: 730 / 153;
-  }
-
-  .socket svg {
-    width: calc(100% * 978 / 730);
-    transform: translateY(calc(-100% * 300 / 713));
   }
 </style>

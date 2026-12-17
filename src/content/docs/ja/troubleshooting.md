@@ -36,8 +36,8 @@ VRChat で OSC の起動に失敗したと表示されたら、他の OSC アプ
 
 ## リンクの出力が 0 のまま {#zero}
 
-- **一人で試している場合**は、VRChat の **Avatar Self Interact** と、試したい接触の行の **My Own** をオンにします。[一人でテストする方法](/ja/getting-started/#6-youre-done)
-- **特定の相手にだけ反応しない場合**は、**Pause Avatar Interactions** とインタラクションを許可する相手の設定を確認します。ライトを使う古い方式では、**Pixel Light Count** と相手のシールド設定で **Lights & Particles** が許可されているかも確認してください。
+- **一人で試している場合**は、VRChat の **Avatar/Item Self Interact** と、試したい接触の行の **My Own** をオンにします。[一人でテストする方法](/ja/getting-started/#6-youre-done)
+- **特定の相手にだけ反応しない場合**は、**Pause Avatar/Item Interactions** と **Users Allowed to Interact** を確認します。ライトを使う古い方式では、**Pixel Light Count** と相手のシールド設定で **Lights & Particles** が許可されているかも確認してください。
 - **特定のゾーンだけ反応しない場合**は、表情メニューでパーツがオンになっているか、リンクが有効か、[フィルター](/ja/settings/#restrict-links-to-specific-sps-zones) が現在の ID と一致するかを確認します。通常の SPS リングは手で触れても反応しません。
 - **動きを止めると振動が止まる場合**は、**Movement** を **Proximity** に変更します。リニアアクチュエーターは深さに反応するため、手で触れても作動しません。
 

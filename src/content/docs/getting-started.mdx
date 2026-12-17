@@ -9,20 +9,7 @@ import SetupScreenshot from '../../components/SetupScreenshot.astro';
 
 OscGoesBrrr runs on the same PC as VRChat. It reads touches from your avatar over OSC and sends them to your device through Intiface Central. You can run Intiface on your phone or PC.
 
-## 1. Check your avatar \{#1-setup-your-vrchat-avatar}
-
-Already have an avatar with SPS? Wear it in VRChat and turn on the part you want to use in the Expressions menu. You can also try this [public test avatar](https://vrchat.com/home/avatar/avtr_892aa406-f2dd-4eab-a779-8e1222ea9d9f). It has an SPS plug in one hand and a socket in the other, so you can test it on your own.
-
-<details>
-<summary>My avatar doesn’t have SPS</summary>
-
-You can [add SPS in Unity](https://vrcfury.com/sps/) or [upgrade older DPS or TPS assets](https://vrcfury.com/sps/upgrade/). For feedback when someone touches your ears or tail, add an [SPS Touch Zone](https://vrcfury.com/components/sps-touch-zone/).
-
-Your partner needs a compatible SPS part for plug and socket interactions. They can touch a zone with their hands, feet, or head without installing anything. Some worlds also have SPS objects.
-
-</details>
-
-## 2. Run OscGoesBrrr \{#2-run-oscgoesbrrr}
+## 1. Run OscGoesBrrr \{#2-run-oscgoesbrrr}
 
 <LinkButton href="https://osc.toys/download" icon="download" iconPlacement="start">Download for Windows</LinkButton>
 
@@ -35,7 +22,7 @@ Linux builds are available on [GitHub Releases](https://github.com/OscToys/OscGo
 
 </details>
 
-## 3. Connect Intiface Central \{#3-run-intiface}
+## 2. Connect Intiface Central \{#3-run-intiface}
 
 <IntifaceTabs>
 <div slot="phone">
@@ -71,16 +58,34 @@ If you changed the port, enable mDNS so OscGoesBrrr can find the server automati
 
 A warning triangle beside **Intiface** means OscGoesBrrr has found the server and is waiting for a device. The triangle disappears when you connect one. [Seeing a red error icon?](/troubleshooting/#intiface)
 
-## 4. Configure VRChat \{#4-configure-vrchat}
+## 3. Configure VRChat \{#4-configure-vrchat}
 
-Enable [OSC](https://docs.vrchat.com/docs/osc-overview) in the Action Menu under **Options → OSC → Enabled**. In VRChat’s main settings, search for these options.
+Open **Settings → Avatars** in VRChat. Under **Avatar/Item Interactions**, set these three options.
 
-- **Pause Avatar Interactions** → **Off**
-- **Avatar Self Interact** → **On**
-- **Avatar Allowed to Interact** → **Everyone**
-- **Logging** → **Full**
+- **Pause Avatar/Item Interactions** → **Off**
+- **Users Allowed to Interact** → **Everyone**
+- **Avatar/Item Self Interact** → **On**
 
-## 5. Link your device \{#5-link-your-devices}
+<SetupScreenshot
+  name="vrchat-interactions"
+  alt="VRChat avatar interactions enabled for everyone, including yourself"
+/>
+
+Scroll down to **[OSC](https://docs.vrchat.com/docs/osc-overview)** and turn it **On**.
+
+<SetupScreenshot
+  name="vrchat-osc"
+  alt="The OSC switch turned on in Avatars"
+/>
+
+Under **Settings → Debug**, set **Logging** to **Full**.
+
+<SetupScreenshot
+  name="vrchat-logging"
+  alt="Full selected for Logging in Debug"
+/>
+
+## 4. Link your device \{#5-link-your-devices}
 
 Turn on your device and start scanning in Intiface Central. When it appears on the OscGoesBrrr home screen, click **Link** next to its name.
 
@@ -91,11 +96,24 @@ Turn on your device and start scanning in Intiface Central. When it appears on t
 
 This creates three links for SPS plugs, sockets, and touch zones. By default, they respond to **Other Players**.
 
-## 6. Test it on your own \{#6-youre-done}
+## 5. Test your avatar \{#1-setup-your-vrchat-avatar}
 
-If you don’t have anyone to test with, follow these steps.
+Wear an avatar with SPS in VRChat and turn on the part you want to use in the Expressions menu. Have someone interact with it and watch the percentage next to the matching link in OscGoesBrrr.
 
-1. Wear the [test avatar](https://vrchat.com/home/avatar/avtr_892aa406-f2dd-4eab-a779-8e1222ea9d9f) and expand your linked device in OscGoesBrrr.
+<details>
+<summary>My avatar doesn’t have SPS</summary>
+
+You can [add SPS in Unity](https://vrcfury.com/sps/) or [upgrade older DPS or TPS assets](https://vrcfury.com/sps/upgrade/). For feedback when someone touches your ears or tail, add an [SPS Touch Zone](https://vrcfury.com/components/sps-touch-zone/).
+
+Your partner needs a compatible SPS part for plug and socket interactions. They can touch a zone with their hands, feet, or head without installing anything. Some worlds also have SPS objects.
+
+</details>
+
+### Test it on your own \{#6-youre-done}
+
+If you don’t have anyone to test with, try the [public test avatar](https://vrchat.com/home/avatar/avtr_892aa406-f2dd-4eab-a779-8e1222ea9d9f). It has an SPS plug in one hand and a socket in the other.
+
+1. Wear the test avatar and expand your linked device in OscGoesBrrr.
 2. Open **SPS Sockets**. Under **Plugs**, select **My Own** and leave **Proximity** selected. **My Own** is off by default because it’s easy to trigger your own SPS by accident.
 3. Bring the plug on one hand into the socket on the other. Watch the percentage next to **SPS Sockets**. It should rise as the plug goes deeper.
 
