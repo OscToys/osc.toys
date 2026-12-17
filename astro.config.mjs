@@ -52,8 +52,11 @@ export default defineConfig({
       title: 'OscGoesBrrr',
       disable404Route: true,
       plugins: [starlightImageZoom({ showCaptions: false })],
-      favicon: '/img/ogb.png',
-      logo: { src: './static/img/ogb.png' },
+      favicon: '/img/ogb-pulse.svg',
+      logo: {
+        src: './static/img/ogb-banner.svg',
+        replacesTitle: true,
+      },
       customCss: ['./src/custom.css'],
       pagefind: { index: { excludeSelectors: ['h1#_top'] } },
       components: {

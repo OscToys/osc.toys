@@ -11,22 +11,37 @@
   --sl-color-accent-high: #97212b;
 }
 
+.header .title-wrapper {
+  padding-inline-start: 0;
+  margin-inline-start: calc(-1 * var(--sl-nav-pad-x));
+}
+
 .site-title {
-  color: var(--sl-color-white);
-  gap: .55rem;
-  font-size: clamp(1rem, 2.5vw, 1.25rem);
-  font-weight: 750;
-  letter-spacing: -.035em;
+  height: calc(var(--sl-nav-height) - 1px);
+  aspect-ratio: 624 / 130;
+  max-width: 100%;
+  overflow: clip;
 }
 
+/* Chrome leaves jagged edges on the letters at 1x. Give the SVG its own
+   layer at twice the size so the compositor can smooth it as it scales down. */
 .site-title img {
-  height: 2.35rem;
-  aspect-ratio: 512 / 365;
-  object-fit: cover;
+  flex: none;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  transform: scale(.5);
+  transform-origin: left center;
+  will-change: transform;
 }
 
-@media (width < 24rem) {
-  .site-title img { display: none; }
+/* Fill the space above and below the lettering when the header is narrow.
+   The diagonal ends at x=595 of 624 in the banner. */
+@media (width < 30rem) {
+  .site-title img {
+    background: #191b20;
+    clip-path: polygon(0 0, 100% 0, 95.35% 100%, 0 100%);
+  }
 }
 
 .sl-link-button {
