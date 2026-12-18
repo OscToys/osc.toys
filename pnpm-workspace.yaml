@@ -1,7 +1,4 @@
 shellEmulator: true
-storeDir: .pnpm-store
-cacheDir: .pnpm-store/cache
-packageImportMethod: copy
 minimumReleaseAge: 10080
 blockExoticSubdeps: true
 # Starlight 0.43.2 supplies the Markdown peer for MDX 8.2, which requires 0.5.

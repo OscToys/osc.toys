@@ -8,6 +8,8 @@ const ja = Astro.locals.starlightRoute.lang === 'ja';
 
 // Click targets and preview crops use the original screenshot's pixel coordinates.
 const targets = {
+  'smartscreen-info': [[25, 130, 80, 25]],
+  'smartscreen-run': [[288, 442, 123, 49]],
   'intiface-mobile': [
     [151, 1158, 166, 98],
     [640, 593, 128, 88],
@@ -30,6 +32,8 @@ const targets = {
 } satisfies Record<string, Bounds[]>;
 
 const crops: Partial<Record<keyof typeof targets, Bounds>> = {
+  'smartscreen-info': [12, 13, 532, 156],
+  'smartscreen-run': [14, 424, 532, 85],
   'intiface-desktop': [0, 0, 1800, 886],
   'vrchat-interactions': [327, 450, 922, 224],
   'vrchat-osc': [323, 553, 922, 73],
@@ -90,6 +94,11 @@ const style = {
     transform: var(--offset);
     max-width: none;
     height: auto;
+  }
+
+  .smartscreen-info,
+  .smartscreen-run {
+    max-width: 532px;
   }
 
   .intiface-mobile {

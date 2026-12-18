@@ -21,6 +21,9 @@ const alt = ja
         {ja ? '初期設定' : 'Setup guide'}
       </LinkButton>
     </div>
+    <a class="smartscreen" href={siteTitleHref + 'getting-started/#2-run-oscgoesbrrr'}>
+      {ja ? 'SmartScreen の警告が表示されたら' : 'Seeing a SmartScreen warning?'}
+    </a>
   </div>
   <Zoom label={alt}>
     <img src={ja ? '/img/ja/home.png' : '/img/home.png'} width="1404" height="792" fetchpriority="high" alt={alt} />
@@ -66,6 +69,12 @@ const alt = ja
     font-size: 1rem;
     justify-content: center;
     padding: .85rem 1.1rem;
+  }
+  .smartscreen {
+    display: inline-block;
+    margin-top: .75rem;
+    font-size: .9rem;
+    color: var(--sl-color-gray-2);
   }
   img {
     width: 100%;
