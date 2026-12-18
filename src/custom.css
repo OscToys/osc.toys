@@ -322,6 +322,10 @@ html[data-has-sidebar] main {
     border-color: var(--sl-color-text-accent);
   }
 
+  .sl-markdown-content > details > summary + :target {
+    scroll-margin-top: 4rem;
+  }
+
   .sl-markdown-content > details > summary {
     color: var(--sl-color-white);
     font-weight: 600;
@@ -491,6 +495,11 @@ html[data-has-hero] {
 
     details[open]::details-content {
       block-size: auto;
+    }
+
+    /* Let the browser scroll to a linked answer at its full height. */
+    details[open]:has(:target)::details-content {
+      transition: none;
     }
   }
 
