@@ -5,7 +5,7 @@ import { Zoom } from 'starlight-image-zoom/components';
 const { entry, lang, siteTitleHref } = Astro.locals.starlightRoute;
 const ja = lang === 'ja';
 const alt = ja
-  ? 'OscGoesBrrr のホーム画面。SPS Sockets の入力でデバイスの出力が 42% になっている例'
+  ? 'OscGoesBrrr のホーム画面。SPSソケットの入力でデバイスの出力が 42% になっている例'
   : 'OscGoesBrrr with Intiface and VRChat connected and an SPS socket driving a device at 42%';
 ---
 
@@ -23,7 +23,7 @@ const alt = ja
     </div>
   </div>
   <Zoom label={alt}>
-    <img src="/img/home.png" width="1404" height="723" fetchpriority="high" alt={alt} />
+    <img src={ja ? '/img/ja/home.png' : '/img/home.png'} width="1404" height="723" fetchpriority="high" alt={alt} />
   </Zoom>
 </section>
 

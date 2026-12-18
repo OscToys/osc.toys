@@ -32,9 +32,9 @@ class Page(HTMLParser):
         link = attrs.get('href') or attrs.get('src')
         if link and attrs.get('rel') != 'alternate':
             self.links.add(link)
-        if tag == 'img' and link and link.startswith('/img/'):
+        if tag in ('img', 'image') and link and link.startswith('/img/'):
             self.images.add(link)
-            if not attrs.get('alt'):
+            if not (attrs.get('alt') or attrs.get('aria-label')):
                 issues.add(f'Missing alt text for {link}')
 
 
@@ -56,7 +56,11 @@ for path, page in pages.items():
         issues.add(f'Missing Japanese page for {path}')
     else:
         translation = pages['/ja' + path]
-        for item in (page.headings ^ translation.headings) | (page.images ^ translation.images):
+        expected_images = set()
+        for image in page.images:
+            localized = image.replace('/img/', '/img/ja/', 1)
+            expected_images.add(localized if (dist / localized.lstrip('/')).is_file() else image)
+        for item in (page.headings ^ translation.headings) | (expected_images ^ translation.images):
             issues.add(f'Check corresponding headings and images on {path} and /ja{path} for {item}')
 
     for link in page.links:

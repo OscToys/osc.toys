@@ -4,6 +4,7 @@ import { imageMetadata } from 'astro/assets/utils';
 import { Zoom } from 'starlight-image-zoom/components';
 
 type Bounds = [x: number, y: number, width: number, height: number];
+const ja = Astro.locals.starlightRoute.lang === 'ja';
 
 // Click targets and preview crops use the original screenshot's pixel coordinates.
 const targets = {
@@ -25,7 +26,7 @@ const targets = {
   'vrchat-osc': [[1122, 556, 111, 60]],
   'vrchat-logging': [[815, 492, 419, 60]],
   link: [[1252, 208, 112, 61]],
-  socket: [[391, 390, 120, 51]],
+  socket: ja ? [[241, 390, 75, 51]] : [[391, 390, 120, 51]],
 } satisfies Record<string, Bounds[]>;
 
 const crops: Partial<Record<keyof typeof targets, Bounds>> = {
@@ -34,7 +35,7 @@ const crops: Partial<Record<keyof typeof targets, Bounds>> = {
   'vrchat-osc': [323, 553, 922, 73],
   'vrchat-logging': [325, 486, 922, 73],
   link: [340, 181, 1054, 116],
-  socket: [0, 300, 730, 153],
+  socket: [0, 300, ja ? 506 : 730, 153],
 };
 
 interface Props {
@@ -43,7 +44,8 @@ interface Props {
 }
 
 const { name, alt } = Astro.props;
-const src = `/img/${name}.png`;
+const localized = ja && (name === 'link' || name === 'socket');
+const src = localized ? `/img/ja/${name}.png` : `/img/${name}.png`;
 const { width, height } = await imageMetadata(await readFile('static' + src));
 const [left, top, cropWidth, cropHeight] = crops[name] ?? [0, 0, width, height];
 const style = {
