@@ -68,7 +68,13 @@ for path, page in pages.items():
         if url.netloc != 'osc.toys':
             continue
         target = unquote(url.path)
-        if target in ('/discord', '/download'):
+        if target in (
+            '/discord',
+            '/download/windows-setup',
+            '/download/linux-appimage',
+            '/download/mac-silicon',
+            '/download/mac-x86',
+        ):
             continue  # Managed outside GitHub Pages.
         if target in pages:
             if url.fragment and unquote(url.fragment) not in pages[target].ids:

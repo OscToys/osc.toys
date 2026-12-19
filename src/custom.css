@@ -56,6 +56,34 @@
 .sl-link-button.primary:hover { background: var(--sl-color-accent-high); }
 .sl-link-button.secondary:hover { border-color: var(--brand); }
 
+:is(.intiface-setup, .downloads) starlight-tabs {
+  margin-top: 0.5rem;
+}
+
+:is(.intiface-setup, .downloads) [role="tablist"] {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.25rem;
+  border: none;
+  border-radius: 0.65rem;
+  background: var(--sl-color-gray-6);
+}
+
+:is(.intiface-setup, .downloads) [role="tab"] {
+  justify-content: center;
+  min-width: 4rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.45rem;
+  box-shadow: none;
+  font-weight: 600;
+  color: var(--sl-color-gray-2);
+}
+
+:is(.intiface-setup, .downloads) [role="tab"][aria-selected="true"] {
+  background: var(--sl-color-white);
+  color: var(--sl-color-black);
+}
+
 /* Let the footer credit take the remaining space below short articles. */
 @media screen {
   main {

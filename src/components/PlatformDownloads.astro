@@ -1,0 +1,71 @@
+---
+import { LinkButton, TabItem, Tabs } from '@astrojs/starlight/components';
+
+const ja = Astro.locals.starlightRoute.lang === 'ja';
+const platforms = [
+  {
+    label: 'Windows',
+    href: 'https://osc.toys/download/windows-setup',
+    primary: ja ? 'Windows 版をダウンロード' : 'Download for Windows',
+  },
+  {
+    label: 'macOS',
+    href: 'https://osc.toys/download/mac-silicon',
+    primary: ja ? 'Apple シリコン用 (.dmg)' : 'Apple silicon (.dmg)',
+    alternative: {
+      href: 'https://osc.toys/download/mac-x86',
+      label: ja ? 'Intel Mac 用 (.dmg)' : 'Intel Mac (.dmg)',
+    },
+  },
+  {
+    label: 'Linux',
+    href: 'https://osc.toys/download/linux-appimage',
+    primary: 'AppImage (x64)',
+  },
+];
+---
+
+<div class="downloads">
+  <Tabs>
+    {platforms.map(({ label, href, primary, alternative }) => (
+      <TabItem label={label}>
+        <div class="actions">
+          <LinkButton href={href} icon="download" iconPlacement="start">
+            {primary}
+          </LinkButton>
+          {alternative && <LinkButton href={alternative.href} variant="secondary">{alternative.label}</LinkButton>}
+        </div>
+        <slot name={label} />
+      </TabItem>
+    ))}
+  </Tabs>
+</div>
+
+<script>
+  const platform = navigator.platform;
+  if (!/Android|iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    const label = platform.startsWith('Mac') ? 'macOS' : platform.startsWith('Linux') ? 'Linux' : 'Windows';
+    const tabs = document.querySelectorAll<HTMLAnchorElement>('.downloads [role="tab"]');
+    for (const tab of tabs) {
+      const selected = tab.textContent?.trim() === label;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.hash.slice(1));
+      if (panel) panel.hidden = !selected;
+    }
+  }
+</script>
+
+<style>
+  .actions {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+  }
+  .actions :global(a) {
+    margin: 0;
+    font-size: 1rem;
+    justify-content: center;
+    padding: .85rem 1.1rem;
+  }
+</style>

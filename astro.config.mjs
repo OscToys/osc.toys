@@ -91,15 +91,11 @@ export default defineConfig({
       ],
       sidebar: [
         '',
+        'download',
         'getting-started',
         'guides',
         'settings',
         'troubleshooting',
-        {
-          label: 'Download for Windows',
-          translations: { ja: 'Windows 版をダウンロード' },
-          link: 'https://osc.toys/download',
-        },
         {
           label: 'Support Discord',
           translations: { ja: 'サポート用Discord' },

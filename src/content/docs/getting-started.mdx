@@ -3,40 +3,14 @@ title: Getting Started
 description: Connect a haptic device to VRChat with OscGoesBrrr and Intiface Central, then try it with a public SPS test avatar.
 ---
 
-import { LinkButton } from '@astrojs/starlight/components';
 import IntifaceTabs from '../../components/IntifaceTabs.astro';
 import SetupScreenshot from '../../components/SetupScreenshot.astro';
 
-OscGoesBrrr runs on the same PC as VRChat. It reads touches from your avatar over OSC and sends them to your device through Intiface Central. You can run Intiface on your phone or PC.
+<p id="2-run-oscgoesbrrr">Keep OscGoesBrrr open on the same computer as VRChat. If you haven’t installed it yet, [download OscGoesBrrr](/download/).</p>
 
-## 1. Run OscGoesBrrr \{#2-run-oscgoesbrrr}
+OscGoesBrrr reads touches from your avatar over OSC and sends them to your device through Intiface Central. You can run Intiface on your phone or PC.
 
-<LinkButton href="https://osc.toys/download" icon="download" iconPlacement="start">Download for Windows</LinkButton>
-
-Open the installer. If Microsoft Defender SmartScreen says **“Windows protected your PC”** because it doesn’t recognize the app, select **More info**.
-
-<SetupScreenshot
-  name="smartscreen-info"
-  alt="SmartScreen warning with More info highlighted below the message"
-/>
-
-Check that the file is the OscGoesBrrr installer you downloaded from this site, then select **Run anyway**. If Windows reports malware, don’t run the file.
-
-<SetupScreenshot
-  name="smartscreen-run"
-  alt="SmartScreen with Run anyway highlighted to the left of Don’t run"
-/>
-
-Once OscGoesBrrr opens, click the **Intiface** or **VRChat** row if you see a warning or error beside it.
-
-<details>
-<summary>Linux and macOS</summary>
-
-Linux builds are available on [GitHub Releases](https://github.com/OscToys/OscGoesBrrr/releases), but we can’t provide Linux support. macOS is untested. If you’d like to try it, clone the [source](https://github.com/OscToys/OscGoesBrrr), install pnpm, then run `pnpm install` and `pnpm start`.
-
-</details>
-
-## 2. Connect Intiface Central \{#3-run-intiface}
+## 1. Connect Intiface Central \{#3-run-intiface}
 
 <IntifaceTabs>
 <div slot="phone">
@@ -72,7 +46,7 @@ If you changed the port, enable mDNS so OscGoesBrrr can find the server automati
 
 A warning triangle beside **Intiface** means OscGoesBrrr has found the server and is waiting for a device. The triangle disappears when you connect one. [Seeing a red error icon?](/troubleshooting/#intiface)
 
-## 3. Configure VRChat \{#4-configure-vrchat}
+## 2. Configure VRChat \{#4-configure-vrchat}
 
 Open **Settings → Avatars** in VRChat. Under **Avatar/Item Interactions**, set these three options.
 
@@ -99,7 +73,7 @@ Under **Settings → Debug**, set **Logging** to **Full**.
   alt="Full selected for Logging in Debug"
 />
 
-## 4. Link your device \{#5-link-your-devices}
+## 3. Link your device \{#5-link-your-devices}
 
 Turn on your device and start scanning in Intiface Central. When it appears on the OscGoesBrrr home screen, click **Link** next to its name.
 
@@ -110,7 +84,7 @@ Turn on your device and start scanning in Intiface Central. When it appears on t
 
 This creates three links for SPS plugs, sockets, and touch zones. By default, they respond to **Other Players**.
 
-## 5. Test your avatar \{#1-setup-your-vrchat-avatar}
+## 4. Test your avatar \{#1-setup-your-vrchat-avatar}
 
 Wear an avatar with SPS in VRChat and turn on the part you want to use in the Expressions menu. Have someone interact with it and watch the percentage next to the matching link in OscGoesBrrr.
 

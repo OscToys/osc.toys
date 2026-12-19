@@ -14,16 +14,13 @@ const alt = ja
     <h1 id="_top" data-page-title set:html={entry.data.hero?.title} />
     <p>{entry.data.hero?.tagline}</p>
     <div class="actions">
-      <LinkButton href="https://osc.toys/download" icon="download" iconPlacement="start">
-        {ja ? 'Windows 版をダウンロード' : 'Download for Windows'}
+      <LinkButton href={siteTitleHref + 'download/'} icon="download" iconPlacement="start">
+        {ja ? 'ダウンロード' : 'Download'}
       </LinkButton>
       <LinkButton href={siteTitleHref + 'getting-started/'} variant="secondary" icon="right-arrow">
-        {ja ? '初期設定' : 'Setup guide'}
+        {ja ? '初期設定' : 'Getting Started'}
       </LinkButton>
     </div>
-    <a class="smartscreen" href={siteTitleHref + 'getting-started/#2-run-oscgoesbrrr'}>
-      {ja ? 'SmartScreen の警告が表示されたら' : 'Seeing a SmartScreen warning?'}
-    </a>
   </div>
   <Zoom label={alt}>
     <img src={ja ? '/img/ja/home.png' : '/img/home.png'} width="1404" height="792" fetchpriority="high" alt={alt} />
@@ -69,12 +66,6 @@ const alt = ja
     font-size: 1rem;
     justify-content: center;
     padding: .85rem 1.1rem;
-  }
-  .smartscreen {
-    display: inline-block;
-    margin-top: .75rem;
-    font-size: .9rem;
-    color: var(--sl-color-gray-2);
   }
   img {
     width: 100%;

@@ -1,0 +1,86 @@
+---
+title: ダウンロード
+description: Windows、macOS、Linux で OscGoesBrrr をダウンロードして起動する方法。
+prev: false
+next: false
+tableOfContents: false
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import PlatformDownloads from '../../../components/PlatformDownloads.astro';
+import SetupScreenshot from '../../../components/SetupScreenshot.astro';
+
+VRChat と同じパソコンに OscGoesBrrr をインストールします。
+
+<PlatformDownloads>
+<div slot="Windows">
+
+インストーラーを開きます。Microsoft Defender SmartScreen がアプリを認識できず、「**Windows によって PC が保護されました**」と表示されたら、「**詳細情報**」（More info）をクリックします。
+
+<SetupScreenshot
+  name="smartscreen-info"
+  alt="SmartScreen の警告文の下にある「詳細情報」（More info）を枠で囲んだ画面"
+/>
+
+このサイトからダウンロードした OscGoesBrrr のインストーラーであることを確認してから、「**実行**」（Run anyway）をクリックしてください。マルウェアが検出された場合は、実行しないでください。
+
+<SetupScreenshot
+  name="smartscreen-run"
+  alt="SmartScreen の「実行しない」の左にある「実行」（Run anyway）を枠で囲んだ画面"
+/>
+
+</div>
+<div slot="macOS">
+
+「この Mac について」で「チップ」が Apple M シリーズなら Apple シリコン用、「プロセッサ」が Intel なら Intel Mac 用を選びます。
+
+ダウンロードした `.dmg` を開き、OscGoesBrrr を「アプリケーション」にドラッグして、そこから起動します。
+
+Apple が OscGoesBrrr.app を検証できないと表示されたら、「**完了**」（Done）をクリックします。
+
+<SetupScreenshot
+  name="mac-warning"
+  alt="OscGoesBrrr.app を開けないという警告の下にある「完了」ボタン"
+/>
+
+このサイトから入手したアプリであることを確認してください。マルウェアが検出された場合や、アプリが破損していると表示された場合は開かないでください。
+
+**システム設定 → プライバシーとセキュリティ** を開き、下にスクロールして OscGoesBrrr.app の横の「**このまま開く**」（Open Anyway）をクリックします。
+
+<SetupScreenshot
+  name="mac-security"
+  alt="「セキュリティ」で OscGoesBrrr.app の横に表示される「このまま開く」ボタン"
+/>
+
+確認画面でも「**このまま開く**」をクリックし、認証を求められたら画面の指示に従います。
+
+<SetupScreenshot
+  name="mac-confirm"
+  alt="確認画面の中央にある「このまま開く」ボタン"
+/>
+
+</div>
+<div slot="Linux">
+
+ダウンロードしたファイルの名前を `OscGoesBrrr.AppImage` に変更します。そのファイルがあるフォルダーで端末を開き、次のコマンドを実行します。
+
+```sh
+chmod u+x OscGoesBrrr.AppImage
+./OscGoesBrrr.AppImage
+```
+
+**Ubuntu 24.04** で `libfuse.so.2` が見つからないと表示された場合は、[FUSE 2](https://docs.appimage.org/user-guide/troubleshooting/fuse.html) をインストールしてから、もう一度起動します。
+
+```sh
+sudo apt install libfuse2t64
+./OscGoesBrrr.AppImage
+```
+
+Linux 版はサポート対象外です。
+
+</div>
+</PlatformDownloads>
+
+OscGoesBrrr の起動後、**Intiface** または **VRChat** の横に警告やエラーのアイコンが表示されたら、その行をクリックして詳細を確認します。
+
+<LinkButton href="/ja/getting-started/" icon="right-arrow">初期設定に進む</LinkButton>

@@ -16,9 +16,9 @@ automatic language selection again.
 - Use `## Heading {#section-id}` in Markdown. Escape the opening brace in
   MDX, as in `## Heading \{#section-id}`.
 - Use real screenshots in `static/img/` with translated alt text.
-- Keep the direct Windows download and Discord links at
-  `https://osc.toys/download` and `https://osc.toys/discord`. Both redirects
-  are managed outside this repository.
+- Link to `/download/` for installation instructions. The download buttons use
+  the Cloudflare Worker routes under `https://osc.toys/download/`.
+- Keep the externally managed Discord link at `https://osc.toys/discord`.
 
 ## Production checks
 

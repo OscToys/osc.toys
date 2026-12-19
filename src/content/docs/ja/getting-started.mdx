@@ -3,40 +3,14 @@ title: 初期設定
 description: OscGoesBrrr と Intiface Central で触覚デバイスを VRChat に接続し、公開テストアバターで動作を確認する方法。
 ---
 
-import { LinkButton } from '@astrojs/starlight/components';
 import IntifaceTabs from '../../../components/IntifaceTabs.astro';
 import SetupScreenshot from '../../../components/SetupScreenshot.astro';
 
-OscGoesBrrr は VRChat と同じ PC で動かします。アバターに触れたときの情報を OSC で受け取り、Intiface Central を通じてデバイスに送ります。Intiface Central はスマートフォンでも PC でも使えます。
+<p id="2-run-oscgoesbrrr">VRChat と同じパソコンで OscGoesBrrr を起動したままにしてください。まだインストールしていない場合は、[OscGoesBrrr をダウンロード](/ja/download/) してください。</p>
 
-## 1. OscGoesBrrr を起動する \{#2-run-oscgoesbrrr}
+アバターに触れたときの情報を OSC で受け取り、Intiface Central を通じてデバイスに送ります。Intiface Central はスマートフォンでも PC でも使えます。
 
-<LinkButton href="https://osc.toys/download" icon="download" iconPlacement="start">Windows 版をダウンロード</LinkButton>
-
-インストーラーを開きます。Microsoft Defender SmartScreen がアプリを認識できず、「**Windows によって PC が保護されました**」と表示されたら、「**詳細情報**」（More info）をクリックします。
-
-<SetupScreenshot
-  name="smartscreen-info"
-  alt="SmartScreen の警告文の下にある「詳細情報」（More info）を枠で囲んだ画面"
-/>
-
-このサイトからダウンロードした OscGoesBrrr のインストーラーであることを確認してから、「**実行**」（Run anyway）をクリックしてください。マルウェアが検出された場合は、実行しないでください。
-
-<SetupScreenshot
-  name="smartscreen-run"
-  alt="SmartScreen の「実行しない」の左にある「実行」（Run anyway）を枠で囲んだ画面"
-/>
-
-OscGoesBrrr の起動後、**Intiface** または **VRChat** の横に警告やエラーのアイコンが表示されたら、その行をクリックして詳細を確認します。
-
-<details>
-<summary>Linux と macOS について</summary>
-
-Linux 版は [GitHub Releases](https://github.com/OscToys/OscGoesBrrr/releases) から入手できますが、サポート対象外です。macOS では動作未確認です。試す場合は [リポジトリ](https://github.com/OscToys/OscGoesBrrr) をクローンし、pnpm をインストールしてから `pnpm install`、`pnpm start` の順に実行してください。
-
-</details>
-
-## 2. Intiface Central を接続する \{#3-run-intiface}
+## 1. Intiface Central を接続する \{#3-run-intiface}
 
 <IntifaceTabs>
 <div slot="phone">
@@ -72,7 +46,7 @@ Linux 版は [GitHub Releases](https://github.com/OscToys/OscGoesBrrr/releases) 
 
 **Intiface** の横に三角の警告アイコンが表示されていれば、サーバーに接続済みで、デバイスの接続待ちです。デバイスが接続されるとアイコンは消えます。[赤いエラーアイコンが表示される場合はこちら](/ja/troubleshooting/#intiface)。
 
-## 3. VRChat を設定する \{#4-configure-vrchat}
+## 2. VRChat を設定する \{#4-configure-vrchat}
 
 VRChat の **Settings → Avatars** を開き、**Avatar/Item Interactions** の 3 項目を次のように設定します。
 
@@ -99,7 +73,7 @@ VRChat の **Settings → Avatars** を開き、**Avatar/Item Interactions** の
   alt="Debug の Logging で Full を選択した状態"
 />
 
-## 4. デバイスをリンクする \{#5-link-your-devices}
+## 3. デバイスをリンクする \{#5-link-your-devices}
 
 デバイスの電源を入れ、Intiface Central でスキャンを開始します。OscGoesBrrr のホーム画面にデバイスが表示されたら、名前の右にある **リンク** をクリックします。
 
@@ -110,7 +84,7 @@ VRChat の **Settings → Avatars** を開き、**Avatar/Item Interactions** の
 
 SPS プラグ、ソケット、タッチゾーンのリンクが 1 つずつ作成されます。初期設定では **他のプレイヤー**にだけ反応します。
 
-## 5. アバターで動作を確認する \{#1-setup-your-vrchat-avatar}
+## 4. アバターで動作を確認する \{#1-setup-your-vrchat-avatar}
 
 VRChat で SPS 対応アバターに着替え、表情メニューで使いたいパーツをオンにします。相手にそのパーツに触れてもらい、OscGoesBrrr で対応するリンクの横のパーセント表示が変わるか確認します。
 

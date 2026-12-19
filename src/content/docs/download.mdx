@@ -1,0 +1,86 @@
+---
+title: Download
+description: Download and run OscGoesBrrr on Windows, macOS, or Linux.
+prev: false
+next: false
+tableOfContents: false
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import PlatformDownloads from '../../components/PlatformDownloads.astro';
+import SetupScreenshot from '../../components/SetupScreenshot.astro';
+
+Install OscGoesBrrr on the same computer you use for VRChat.
+
+<PlatformDownloads>
+<div slot="Windows">
+
+Open the installer. If Microsoft Defender SmartScreen says **“Windows protected your PC”** because it doesn’t recognize the app, select **More info**.
+
+<SetupScreenshot
+  name="smartscreen-info"
+  alt="SmartScreen warning with More info highlighted below the message"
+/>
+
+Check that the file is the OscGoesBrrr installer you downloaded from this site, then select **Run anyway**. If Windows reports malware, don’t run the file.
+
+<SetupScreenshot
+  name="smartscreen-run"
+  alt="SmartScreen with Run anyway highlighted to the left of Don’t run"
+/>
+
+</div>
+<div slot="macOS">
+
+Check **Apple menu → About This Mac**. Choose Apple silicon if **Chip** lists an Apple M-series chip, or Intel Mac if **Processor** lists Intel.
+
+Open the `.dmg`, drag OscGoesBrrr into **Applications**, then open it from there.
+
+If macOS says Apple couldn’t verify OscGoesBrrr.app, click **Done**.
+
+<SetupScreenshot
+  name="mac-warning"
+  alt="OscGoesBrrr.app Not Opened warning with Done highlighted below Move to Trash"
+/>
+
+Only continue if you downloaded the app from this site. If macOS reports malware or says the app is damaged, don’t open it.
+
+Go to **System Settings → Privacy & Security**. Scroll down to **Security** and click **Open Anyway** next to OscGoesBrrr.app.
+
+<SetupScreenshot
+  name="mac-security"
+  alt="Open Anyway next to the message that OscGoesBrrr.app was blocked"
+/>
+
+Click **Open Anyway** again in the confirmation dialog and authenticate if prompted.
+
+<SetupScreenshot
+  name="mac-confirm"
+  alt="Confirmation dialog with the middle button, Open Anyway, highlighted"
+/>
+
+</div>
+<div slot="Linux">
+
+Rename the downloaded file to `OscGoesBrrr.AppImage`. Open a terminal in the folder containing it and run these commands.
+
+```sh
+chmod u+x OscGoesBrrr.AppImage
+./OscGoesBrrr.AppImage
+```
+
+On **Ubuntu 24.04**, if the terminal says `libfuse.so.2` is missing, install [FUSE 2](https://docs.appimage.org/user-guide/troubleshooting/fuse.html) and try again.
+
+```sh
+sudo apt install libfuse2t64
+./OscGoesBrrr.AppImage
+```
+
+We can’t provide Linux support.
+
+</div>
+</PlatformDownloads>
+
+Once OscGoesBrrr opens, click the **Intiface** or **VRChat** row if you see a warning or error beside it.
+
+<LinkButton href="/getting-started/" icon="right-arrow">Continue to Getting Started</LinkButton>

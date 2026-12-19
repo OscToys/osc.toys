@@ -8,6 +8,9 @@ const ja = Astro.locals.starlightRoute.lang === 'ja';
 
 // Click targets and preview crops use the original screenshot's pixel coordinates.
 const targets = {
+  'mac-warning': [[21, 256, 234, 29]],
+  'mac-security': [[640, 345, 115, 30]],
+  'mac-confirm': [[23, 285, 235, 29]],
   'smartscreen-info': [[25, 130, 80, 25]],
   'smartscreen-run': [[288, 442, 123, 49]],
   'intiface-mobile': [
@@ -32,6 +35,7 @@ const targets = {
 } satisfies Record<string, Bounds[]>;
 
 const crops: Partial<Record<keyof typeof targets, Bounds>> = {
+  'mac-security': [272, 255, 500, 184],
   'smartscreen-info': [12, 13, 532, 156],
   'smartscreen-run': [14, 424, 532, 85],
   'intiface-desktop': [0, 0, 1800, 886],
@@ -101,8 +105,14 @@ const style = {
     max-width: 532px;
   }
 
+  .mac-warning,
+  .mac-confirm,
   .intiface-mobile {
     max-width: 16.5rem;
+  }
+
+  .mac-security {
+    max-width: 500px;
   }
 
   .intiface-desktop {
