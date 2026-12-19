@@ -6,11 +6,13 @@ description: OscGoesBrrr と Intiface Central で触覚デバイスを VRChat �
 import IntifaceTabs from '../../../components/IntifaceTabs.astro';
 import SetupScreenshot from '../../../components/SetupScreenshot.astro';
 
-<p id="2-run-oscgoesbrrr">VRChat と同じパソコンで OscGoesBrrr を起動したままにしてください。まだインストールしていない場合は、[OscGoesBrrr をダウンロード](/ja/download/) してください。</p>
+OscGoesBrrr はアバターに触れたときの情報を OSC で受け取り、Intiface Central を通じてデバイスに送ります。Intiface Central はスマートフォンでも PC でも使えます。
 
-アバターに触れたときの情報を OSC で受け取り、Intiface Central を通じてデバイスに送ります。Intiface Central はスマートフォンでも PC でも使えます。
+## 1. OscGoesBrrr を起動する \{#2-run-oscgoesbrrr}
 
-## 1. Intiface Central を接続する \{#3-run-intiface}
+まだ OscGoesBrrr をインストールしていない場合は、[ダウンロードページ](/ja/download/)の手順に従ってください。VRChat と同じパソコンで OscGoesBrrr を起動したままにしてください。
+
+## 2. Intiface Central を接続する \{#3-run-intiface}
 
 <IntifaceTabs>
 <div slot="phone">
@@ -46,7 +48,7 @@ import SetupScreenshot from '../../../components/SetupScreenshot.astro';
 
 **Intiface** の横に三角の警告アイコンが表示されていれば、サーバーに接続済みで、デバイスの接続待ちです。デバイスが接続されるとアイコンは消えます。[赤いエラーアイコンが表示される場合はこちら](/ja/troubleshooting/#intiface)。
 
-## 2. VRChat を設定する \{#4-configure-vrchat}
+## 3. VRChat を設定する \{#4-configure-vrchat}
 
 VRChat の **Settings → Avatars** を開き、**Avatar/Item Interactions** の 3 項目を次のように設定します。
 
@@ -73,7 +75,7 @@ VRChat の **Settings → Avatars** を開き、**Avatar/Item Interactions** の
   alt="Debug の Logging で Full を選択した状態"
 />
 
-## 3. デバイスをリンクする \{#5-link-your-devices}
+## 4. デバイスをリンクする \{#5-link-your-devices}
 
 デバイスの電源を入れ、Intiface Central でスキャンを開始します。OscGoesBrrr のホーム画面にデバイスが表示されたら、名前の右にある **リンク** をクリックします。
 
@@ -84,7 +86,7 @@ VRChat の **Settings → Avatars** を開き、**Avatar/Item Interactions** の
 
 SPS プラグ、ソケット、タッチゾーンのリンクが 1 つずつ作成されます。初期設定では **他のプレイヤー**にだけ反応します。
 
-## 4. アバターで動作を確認する \{#1-setup-your-vrchat-avatar}
+## 5. アバターで動作を確認する \{#1-setup-your-vrchat-avatar}
 
 VRChat で SPS 対応アバターに着替え、表情メニューで使いたいパーツをオンにします。相手にそのパーツに触れてもらい、OscGoesBrrr で対応するリンクの横のパーセント表示が変わるか確認します。
 

@@ -6,11 +6,13 @@ description: Connect a haptic device to VRChat with OscGoesBrrr and Intiface Cen
 import IntifaceTabs from '../../components/IntifaceTabs.astro';
 import SetupScreenshot from '../../components/SetupScreenshot.astro';
 
-<p id="2-run-oscgoesbrrr">Keep OscGoesBrrr open on the same computer as VRChat. If you haven’t installed it yet, [download OscGoesBrrr](/download/).</p>
-
 OscGoesBrrr reads touches from your avatar over OSC and sends them to your device through Intiface Central. You can run Intiface on your phone or PC.
 
-## 1. Connect Intiface Central \{#3-run-intiface}
+## 1. Run OscGoesBrrr \{#2-run-oscgoesbrrr}
+
+If you haven’t installed OscGoesBrrr yet, follow the instructions on the [Download page](/download/). Keep OscGoesBrrr open on the same computer as VRChat.
+
+## 2. Connect Intiface Central \{#3-run-intiface}
 
 <IntifaceTabs>
 <div slot="phone">
@@ -46,7 +48,7 @@ If you changed the port, enable mDNS so OscGoesBrrr can find the server automati
 
 A warning triangle beside **Intiface** means OscGoesBrrr has found the server and is waiting for a device. The triangle disappears when you connect one. [Seeing a red error icon?](/troubleshooting/#intiface)
 
-## 2. Configure VRChat \{#4-configure-vrchat}
+## 3. Configure VRChat \{#4-configure-vrchat}
 
 Open **Settings → Avatars** in VRChat. Under **Avatar/Item Interactions**, set these three options.
 
@@ -73,7 +75,7 @@ Under **Settings → Debug**, set **Logging** to **Full**.
   alt="Full selected for Logging in Debug"
 />
 
-## 3. Link your device \{#5-link-your-devices}
+## 4. Link your device \{#5-link-your-devices}
 
 Turn on your device and start scanning in Intiface Central. When it appears on the OscGoesBrrr home screen, click **Link** next to its name.
 
@@ -84,7 +86,7 @@ Turn on your device and start scanning in Intiface Central. When it appears on t
 
 This creates three links for SPS plugs, sockets, and touch zones. By default, they respond to **Other Players**.
 
-## 4. Test your avatar \{#1-setup-your-vrchat-avatar}
+## 5. Test your avatar \{#1-setup-your-vrchat-avatar}
 
 Wear an avatar with SPS in VRChat and turn on the part you want to use in the Expressions menu. Have someone interact with it and watch the percentage next to the matching link in OscGoesBrrr.
 
